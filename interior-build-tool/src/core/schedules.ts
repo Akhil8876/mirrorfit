@@ -69,7 +69,7 @@ export function finishSchedule(f: Floor, cat: Catalog): Schedule {
 }
 
 function itemsSchedule(p: Project, f: Floor, cat: Catalog, id: string, title: string, trade: string, filter: (c: string, t: string) => boolean): Schedule {
-  const rows = f.items.filter((i) => { const c = itemById(cat, i.catalogId); return c && filter(c.category, c.trade); }).map((i, n) => {
+  const rows = f.items.filter((i) => { const c = itemById(cat, i.catalogId); return c && !c.virtual && filter(c.category, c.trade); }).map((i, n) => {
     const c = itemById(cat, i.catalogId)!;
     const fin = materialById(cat, i.finish);
     return [`${id.slice(0, 2).toUpperCase()}${n + 1}`, c.name, `${Math.round(i.w)} × ${Math.round(i.d)} × ${Math.round(i.h)}`, i.elev ? `${i.elev}` : 'FFL', fin ? `${fin.name} (${fin.code})` : c.spec.grade, c.sku ?? (c.kind === 'custom-joinery' ? 'Custom joinery' : '—'), f.rooms.find((r) => r.id === i.roomId)?.name ?? '—', i.existing ? 'Existing' : 'New'];

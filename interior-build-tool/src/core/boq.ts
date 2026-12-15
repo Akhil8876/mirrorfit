@@ -43,7 +43,7 @@ export function itemLine(it: Item, room: Room | undefined, cat: Catalog): BoqLin
     };
   }
   return {
-    key: `item:${it.id}`, roomId: room?.id ?? '', room: room?.name ?? '—', trade: ci.trade, group: ci.trade === 'decor' ? 'Decor' : ci.trade === 'furniture' ? 'Loose furniture' : 'Fixtures & appliances',
+    key: `item:${it.id}`, roomId: room?.id ?? '', room: room?.name ?? '—', trade: ci.trade, group: ci.virtual ? 'Works packages' : ci.trade === 'decor' ? 'Decor' : ci.trade === 'furniture' ? 'Loose furniture' : 'Fixtures & appliances',
     desc: ci.name, spec: ci.spec, code: ci.sku, unit: 'nos', qty: 1, rate: ci.rate, amount: ci.rate, kind: 'sku', refId: it.id,
   };
 }

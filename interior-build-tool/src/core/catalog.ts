@@ -29,6 +29,7 @@ export interface CatalogItem {
   joinery?: boolean;
   wallMounted?: boolean;
   low?: boolean; // can sit under a window / does not block walkways (rugs)
+  virtual?: boolean; // a priced works package (e.g. excavation): in the BOQ, not drawn or rule-checked
 }
 
 export interface Material {
@@ -153,6 +154,9 @@ export const MATERIALS: Material[] = [
   { id: 'ven-oak', name: 'Oak veneer, natural', kind: 'veneer', code: 'VN-OAK-C49A6C', color: '#c49a6c', rate: 0, wastage: 0.12, tier: 'premium', spec: S('Firm approved make', 'Natural oak veneer', 'Matt PU') },
   { id: 'lam-greige', name: 'Laminate, greige matt with oak band', kind: 'laminate', code: 'LM-D6C9B9-MT', color: '#d6c9b9', rate: 0, wastage: 0.1, tier: 'standard', spec: S('Firm approved make', 'HPL 1 mm', 'Greige matt, oak band, bronze pulls') },
   { id: 'lam-charcoal', name: 'Laminate, Sumi Charcoal matt', kind: 'laminate', code: 'LM-34312D-MT', color: '#34312d', rate: 0, wastage: 0.1, tier: 'standard', spec: S('Firm approved make', 'HPL 1 mm', 'Matt black') },
+  // Stepwell café
+  { id: 'fl-sandstone', name: 'Dholpur sandstone, honed', kind: 'floor', code: 'SS-DHP-30', color: '#d9b48a', rate: 210, wastage: 0.1, tier: 'premium', tile: { w: 600, h: 900 }, spec: S('Rajasthan quarry', 'Dholpur sandstone', 'Honed, sealed, anti-skid where wet', '30 mm', '—', 'Seal twice a year; avoid acidic cleaners.') },
+  { id: 'pt-lime', name: 'Lime plaster, warm white (araish finish)', kind: 'paint', code: 'LP-ARAISH', color: '#e9e0d0', rate: 65, wastage: 0.05, tier: 'premium', spec: S('Specialist applicator', 'Traditional lime plaster', 'Lime + marble dust, burnished', undefined, '—', 'Breathable; touch up with lime wash.') },
 ];
 
 export const LAMINATE_KINDS = ['laminate', 'veneer'];

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useStore, newProject, openProject, openSample, openFlat409, deleteProject, importProjectJson, toast } from '../store';
+import { useStore, newProject, openProject, openSample, openFlat409, openBaori, deleteProject, importProjectJson, toast } from '../store';
 import { FilePick, readFile } from './common';
 
 export function Home() {
@@ -9,6 +9,13 @@ export function Home() {
     <div className="page" style={{ maxWidth: 1000 }}>
       <h1>Projects</h1>
       <p className="sub">One model per project: the imported drawing drives the 3D design, the BOQ and every trade drawing.</p>
+      <div className="card row" style={{ marginBottom: 14, borderColor: 'var(--accent)' }}>
+        <div className="grow col" style={{ gap: 4 }}>
+          <h2 style={{ margin: 0 }}>Baori – stepwell café</h2>
+          <div className="muted small">100-seat café sunk 3 m below the street like an Indian stepwell: street level and stepwell pit, café furniture, commercial kitchen, construction works, BOQ and a 27-week build schedule.</div>
+        </div>
+        <button className="btn primary" onClick={openBaori}>Open Baori project</button>
+      </div>
       <div className="card row" style={{ marginBottom: 14, borderColor: 'var(--accent)' }}>
         <div className="grow col" style={{ gap: 4 }}>
           <h2 style={{ margin: 0 }}>Flat 409 – Quiet Warmth (Japandi)</h2>

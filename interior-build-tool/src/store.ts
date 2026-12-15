@@ -5,6 +5,7 @@ import { parseDxf } from './core/dxf';
 import { importDxf } from './core/detect';
 import { buildSampleDxf } from './core/sample';
 import { createFlat409Project } from './core/flat409';
+import { createBaoriProject } from './core/baori';
 import { nowIso } from './core/util';
 import type { JobEvent } from './core/orchestrator';
 
@@ -128,6 +129,14 @@ export function openFlat409() {
   set({ project, past: [], future: [], underlays, ui: { ...state.ui, view: 'design', floorId: project.floors[0]?.id, selection: null } });
   saveNow();
   toast('Flat 409 project created from the concept book');
+}
+
+/** Baori – the stepwell café, built from the café concept. */
+export function openBaori() {
+  const project = createBaoriProject(state.project?.settings.user ?? 'Designer');
+  set({ project, past: [], future: [], underlays: {}, ui: { ...state.ui, view: 'design', floorId: project.floors[0]?.id, selection: null, split: 'split' } });
+  saveNow();
+  toast('Baori stepwell café project created');
 }
 
 export function closeProject() { saveNow(); set({ project: null, ui: { ...state.ui, view: 'home', selection: null } }); }

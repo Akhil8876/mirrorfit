@@ -57,7 +57,7 @@ function Rooms() {
 function Tasks() {
   const project = useStore((s) => s.project)!;
   const sch = useMemo(() => schedule(project.tasks, project.settings.projectStart), [project.tasks, project.settings.projectStart]);
-  const end = Math.max(...Object.values(sch).map((s) => s.es), 0) + Math.max(...project.tasks.map((t) => t.duration), 1);
+  const end = Math.max(1, ...project.tasks.map((t) => sch[t.id].es + t.duration));
   const set = (id: string, patch: Partial<Task>) => mutate('Updated task', (p) => { Object.assign(p.tasks.find((t) => t.id === id)!, patch); }, { audit: !!patch.status });
   const role = project.settings.role;
   const tasks = role === 'trade' ? project.tasks.filter((t) => t.trade === project.settings.tradeView) : project.tasks;

@@ -183,6 +183,7 @@ export function buildScene(f: Floor, cat: Catalog, layers: Partial<Record<LayerK
     if (!ci) continue;
     const lk = (ci.trade === 'decor' ? 'decor' : ci.trade === 'carpentry' ? 'carpentry' : ci.trade === 'plumbing' ? 'plumbing' : ci.trade === 'hvac' ? 'hvac' : ci.trade === 'electrical' ? 'electrical' : 'furniture') as LayerKey;
     if (layers[lk] === false) continue;
+    if (ci.virtual) continue;
     const m = itemMesh(it, cat);
     if (!m) continue;
     if (opts.selection?.kind === 'item' && opts.selection.id === it.id) {

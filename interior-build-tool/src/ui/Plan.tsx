@@ -255,7 +255,7 @@ function TileGrid({ room, tile }: { room: { polygon: Vec2[]; id: string }; tile:
 
 function ItemShape({ it, cat, opts, sel, issue, hl }: { it: Item; cat: Catalog; opts: PlanOpts; sel: boolean; issue?: string; hl: boolean }) {
   const ci = itemById(cat, it.catalogId);
-  if (!ci) return null;
+  if (!ci || ci.virtual) return null;
   const layerKey = (ci.trade === 'decor' ? 'decor' : ci.trade === 'carpentry' ? 'carpentry' : ci.trade === 'plumbing' ? 'plumbing' : ci.trade === 'hvac' ? 'hvac' : ci.trade === 'electrical' ? 'electrical' : 'furniture') as LayerKey;
   if (opts.layers[layerKey] === false) return null;
   if (opts.itemFilter && !opts.itemFilter(ci.trade, ci.category)) return null;
