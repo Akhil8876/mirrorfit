@@ -27,9 +27,10 @@ export function roomTypeFromName(name: string): RoomType {
   const n = name.toLowerCase();
   if (/living|lounge|drawing|family/.test(n)) return 'living';
   if (/dining/.test(n)) return 'dining';
+  // 'Master Bath' and 'Guest Bath' are baths, so check bath words before bedroom words
+  if (/toilet|bath|wc\b|powder|wash ?room/.test(n)) return 'toilet';
   if (/bed|master|guest|kids|br\b/.test(n)) return 'bedroom';
   if (/kitchen|kit\b|pantry/.test(n)) return 'kitchen';
-  if (/toilet|bath|wc|powder|wash/.test(n)) return 'toilet';
   if (/passage|corridor|lobby|hall\b/.test(n)) return 'passage';
   if (/foyer|entry|entrance/.test(n)) return 'foyer';
   if (/balcony|deck|terrace|sit.?out/.test(n)) return 'balcony';
