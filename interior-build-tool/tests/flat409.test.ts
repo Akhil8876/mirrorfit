@@ -13,9 +13,9 @@ describe('Flat 409 project from the concept book', () => {
   it('rebuilds every room in the book with matching sizes', () => {
     const names = f.rooms.map((r) => r.name).sort();
     console.log(names.join(' | '));
-    expect(names).toEqual(expect.arrayContaining(['Living + Dining Hall', 'Kitchen', 'Utility', 'Master Bedroom', 'Master Bath', 'Crockery Passage', 'Bedroom 3', "Children's Bath", 'Guest Bath', 'Guest Bedroom', 'Sit-Out 1', 'Sit-Out 2', 'Sit-Out 3', 'Service Platform']));
+    expect(names).toEqual(expect.arrayContaining(['Living + Dining Hall', 'Kitchen', 'Utility', 'Master Bedroom', 'Master Bath', 'Crockery Passage', 'Bedroom 3', "Children's Bath", 'Guest Bath', 'Guest / Study Room', 'Sit-Out 1', 'Sit-Out 2', 'Sit-Out 3', 'Service Platform']));
     expect(Math.abs(area('Master Bedroom') - 4.31 * 3.58)).toBeLessThan(0.6);
-    expect(Math.abs(area('Guest Bedroom') - 3.12 * 3.76)).toBeLessThan(0.6);
+    expect(Math.abs(area('Guest / Study Room') - 3.12 * 3.76)).toBeLessThan(0.6);
     expect(Math.abs(area('Kitchen') - 2.82 * 2.11)).toBeLessThan(0.5);
   });
 
@@ -28,6 +28,6 @@ describe('Flat 409 project from the concept book', () => {
     console.log('items', f.items.length, 'points', f.points.length, 'total', Math.round(b.total), 'excluded', b.excludedRooms);
     expect(b.excludedRooms).toEqual([]);
     expect(b.total).toBeGreaterThan(3_000_000);
-    expect(f.items.some((i) => i.catalogId === 'console-foyer')).toBe(true);
+    expect(f.items.some((i) => i.catalogId === 'foyer-wash-counter')).toBe(true);
   });
 });

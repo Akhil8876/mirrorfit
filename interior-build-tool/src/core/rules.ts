@@ -162,7 +162,7 @@ export function checkRoom(f: Floor, room: Room, ctx: RuleContext, allItems = f.i
       for (const it of items) {
         const ci = cat(it);
         if (!ci || ci.low || ci.category === 'rug' || ci.category === 'curtain') continue;
-        if (['sink', 'hob', 'chimney', 'geyser', 'ac', 'basin', 'wc', 'fridge', 'washing', 'tv-unit', 'tv-panel-bed', 'kitchen-wall', 'shower', 'kitchen-equipment', 'service', 'bar-counter', 'pool'].includes(ci.category)) continue;
+        if (['sink', 'hob', 'chimney', 'geyser', 'ac', 'basin', 'wc', 'fridge', 'washing', 'tv-unit', 'tv-panel-bed', 'kitchen-wall', 'shower', 'kitchen-equipment', 'service', 'bar-counter', 'pool', 'basin-counter', 'kitchen-tall'].includes(ci.category)) continue;
         const fp = rectCorners(it.pos, it.w + 40, it.d + 40, it.rot);
         if (pointInPolygonTol(p.pos, fp, 0) && p.height > it.elev && p.height < it.elev + it.h) {
           add_({ rule: 'R-CLASH', severity: 'warning', msg: `${p.kind} point is behind ${ci.name}`, roomId: room.id, itemIds: [p.id, it.id], pos: p.pos });

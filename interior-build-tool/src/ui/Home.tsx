@@ -19,7 +19,7 @@ export function Home() {
       <div className="card row" style={{ marginBottom: 14, borderColor: 'var(--accent)' }}>
         <div className="grow col" style={{ gap: 4 }}>
           <h2 style={{ margin: 0 }}>Flat 409 – Quiet Warmth (Japandi)</h2>
-          <div className="muted small">Mr. Akhil Katkam · 3 bedrooms, 3 baths, 3 sit-outs. Built from the Studio Craft concept book v2 and the Flat 409 estimate: plan rebuilt from the CAD room sizes, Japandi palette, finish schedule and estimate rates.</div>
+          <div className="muted small">Mr. Akhil Katkam · 3 bedrooms, 3 baths, 3 sit-outs. Concept v3 from the Studio Craft renders (Dec 2026): study/guest room with sofa-cum-bed, foyer wash counter, oval travertine dining. The concept-book v2 estimate is kept as the baseline, with a draft change order for the difference.</div>
         </div>
         <button className="btn primary" onClick={openFlat409}>Open Flat 409 project</button>
       </div>
